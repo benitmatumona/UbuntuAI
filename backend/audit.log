@@ -1,0 +1,4 @@
+2026-07-15 19:50:16,065 testclient "POST /auth/register" 200 311.3ms
+2026-07-15 19:50:16,336 testclient "POST /auth/register" 200 268.0ms
+2026-07-15 19:50:16,341 testclient "POST /auth/register" 400 2.5ms
+2026-07-15 19:50:16,611 testclient "POST /auth/login" 200 267.1ms

@@ -1,0 +1,20 @@
+version: "3.9"
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
+    container_name: ubuntuai-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ubuntuai
+      POSTGRES_PASSWORD: ubuntuai
+      POSTGRES_DB: ubuntuai
+    ports:
+      - "5432:5432"
+    volumes:
+      - ubuntuai_pgdata:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+
+volumes:
+  ubuntuai_pgdata:

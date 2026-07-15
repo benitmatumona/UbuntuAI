@@ -1,0 +1,4 @@
+municipality,timestamp,parameter,value,unit
+City of Johannesburg,2026-07-14T12:00:00Z,pm25,18.4,µg/m³
+City of Johannesburg,2026-07-14T15:00:00Z,pm25,22.1,µg/m³
+City of Johannesburg,2026-07-14T12:00:00Z,no2,14.7,µg/m³

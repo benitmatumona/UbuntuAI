@@ -1,0 +1,13 @@
+municipality,tariff_block,kwh_from,kwh_to,price_per_kwh_zar
+City of Johannesburg,1,0,350,2.15
+City of Johannesburg,2,351,600,2.68
+City of Johannesburg,3,601,1000,3.24
+City of Johannesburg,4,1001,,3.87
+City of Tshwane,1,0,350,2.1
+City of Tshwane,2,351,600,2.61
+City of Tshwane,3,601,1000,3.15
+City of Tshwane,4,1001,,3.79
+Ekurhuleni,1,0,350,2.18
+Ekurhuleni,2,351,600,2.72
+Ekurhuleni,3,601,1000,3.29
+Ekurhuleni,4,1001,,3.92

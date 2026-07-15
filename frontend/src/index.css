@@ -1,0 +1,35 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: theme("colors.line.DEFAULT");
+  }
+  body {
+    background-color: theme("colors.paper.DEFAULT");
+    color: theme("colors.ink.DEFAULT");
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background-color: theme("colors.electric.soft");
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.electric.DEFAULT");
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-meter {
+    font-family: theme("fontFamily.mono");
+    font-feature-settings: "tnum" 1, "zero" 1;
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+}

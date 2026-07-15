@@ -1,0 +1,11 @@
+date,municipality,stage,block,start_time,end_time
+2026-07-08,City of Johannesburg,2,4,06:00,08:30
+2026-07-08,City of Johannesburg,2,4,18:00,20:30
+2026-07-08,City of Tshwane,2,7,08:00,10:30
+2026-07-09,City of Johannesburg,3,4,02:00,04:30
+2026-07-09,City of Johannesburg,3,4,10:00,12:30
+2026-07-09,Ekurhuleni,3,12,14:00,16:30
+2026-07-10,City of Johannesburg,1,4,22:00,23:59
+2026-07-11,City of Johannesburg,1,4,00:00,00:30
+2026-07-10,City of Tshwane,1,7,16:00,18:30
+2026-07-10,Ekurhuleni,1,12,06:00,08:30

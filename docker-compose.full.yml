@@ -1,0 +1,50 @@
+# Full local stack — frontend + backend + Postgres (PostGIS), for testing
+# exactly what will run in production before deploying to Azure.
+# Run with: docker compose -f docker-compose.full.yml up --build
+version: "3.9"
+services:
+  db:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.postgres
+    container_name: ubuntuai-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ubuntuai
+      POSTGRES_PASSWORD: ubuntuai
+      POSTGRES_DB: ubuntuai
+    ports:
+      - "5432:5432"
+    volumes:
+      - ubuntuai_pgdata:/var/lib/postgresql/data
+      - ./backend/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ubuntuai"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: ubuntuai-backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://ubuntuai:ubuntuai@db:5432/ubuntuai
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: ubuntuai-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  ubuntuai_pgdata:
